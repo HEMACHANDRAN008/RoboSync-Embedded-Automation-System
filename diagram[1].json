@@ -1,0 +1,192 @@
+{
+  "version": 1,
+  "author": "Hemachandran.R",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard-mini", "id": "bb1", "top": 430.6, "left": -300, "attrs": {} },
+    { "type": "wokwi-breadboard-mini", "id": "bb2", "top": -260.6, "left": 45.6, "attrs": {} },
+    {
+      "type": "board-st-nucleo-c031c6",
+      "id": "nucleo",
+      "top": 10.43,
+      "left": -212.18,
+      "attrs": {}
+    },
+    { "type": "wokwi-a4988", "id": "conveyor_driver", "top": -43.2, "left": 100.8, "attrs": {} },
+    { "type": "wokwi-a4988", "id": "x_axis_driver", "top": 206.4, "left": 129.6, "attrs": {} },
+    { "type": "wokwi-a4988", "id": "y_axis_driver", "top": 408, "left": 129.6, "attrs": {} },
+    {
+      "type": "wokwi-stepper-motor",
+      "id": "conveyor_motor",
+      "top": 42.01,
+      "left": 326.83,
+      "attrs": { "size": "17" }
+    },
+    {
+      "type": "wokwi-stepper-motor",
+      "id": "x_axis_motor",
+      "top": 301.21,
+      "left": 259.63,
+      "attrs": { "size": "17" }
+    },
+    {
+      "type": "wokwi-stepper-motor",
+      "id": "y_axis_motor",
+      "top": -265.19,
+      "left": 259.63,
+      "attrs": { "size": "17" }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "gripper",
+      "top": 130.6,
+      "left": -402.2,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "object_sensor",
+      "top": -80.2,
+      "left": -259.2,
+      "attrs": { "color": "blue", "xray": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "reset_button",
+      "top": -99.4,
+      "left": -9.6,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    { "type": "wokwi-slide-switch", "id": "axis_stall", "top": 71.6, "left": 262.3, "attrs": {} },
+    { "type": "wokwi-slide-switch", "id": "conveyor_jam", "top": 158, "left": 262.3, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "fault_led",
+      "top": 361.2,
+      "left": -188.2,
+      "attrs": { "color": "red", "flip": "1" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 387.95,
+      "left": -326.4,
+      "attrs": { "value": "1000" }
+    }
+  ],
+  "connections": [
+    [ "$serialMonitor:TX", "nucleo:PA3", "", [] ],
+    [ "$serialMonitor:RX", "nucleo:PA2", "", [] ],
+    [ "conveyor_driver:STEP", "nucleo:D2", "green", [ "h-48", "v307.2", "h-96", "v-38.4" ] ],
+    [ "conveyor_driver:DIR", "nucleo:D3", "green", [ "h-38.4", "v307.2", "h-134.4", "v-57.6" ] ],
+    [ "x_axis_driver:STEP", "nucleo:D4", "green", [ "h-28.8", "v105.6", "h-153.6", "v-105.6" ] ],
+    [
+      "x_axis_driver:DIR",
+      "nucleo:D5",
+      "green",
+      [ "h-19.2", "v96", "v9.6", "h-172.8", "v-124.8" ]
+    ],
+    [ "y_axis_driver:STEP", "nucleo:D6", "green", [ "h-211.2", "v-86.4" ] ],
+    [ "y_axis_driver:DIR", "nucleo:D7", "green", [ "h-220.8", "v-240" ] ],
+    [ "reset_button:1.l", "nucleo:D8", "green", [ "h-96", "v307.2" ] ],
+    [ "nucleo:GND.9", "reset_button:2.l", "black", [ "h-40.75", "v-230.4" ] ],
+    [ "object_sensor:1.l", "nucleo:D10", "green", [ "h-76.8", "v96", "h288", "v192" ] ],
+    [ "nucleo:GND.9", "object_sensor:2.l", "black", [ "h-98.35", "v-192", "h-201.6", "v9.6" ] ],
+    [
+      "nucleo:GND.9",
+      "axis_stall:3",
+      "black",
+      [ "h-31.15", "v-57.6", "h268.8", "v-67.2", "h67.2", "v67.2" ]
+    ],
+    [ "axis_stall:2", "nucleo:D11", "green", [ "v9.6", "h-355.1", "v76.8" ] ],
+    [
+      "nucleo:GND.9",
+      "conveyor_jam:3",
+      "black",
+      [ "h-21.55", "v-38.4", "h230.4", "v0", "h96", "v67.2" ]
+    ],
+    [ "nucleo:D13", "r1:1", "green", [ "h-136.75", "v172.8", "h-19.2" ] ],
+    [ "r1:2", "fault_led:A", "green", [ "v0" ] ],
+    [ "gripper:V+", "nucleo:E5V", "red", [ "v-19.2", "h86.3", "v28.8", "h67.2", "v19.2" ] ],
+    [ "nucleo:D9", "gripper:PWM", "green", [ "h-146.35", "v-192", "h-9.6" ] ],
+    [
+      "conveyor_driver:SLEEP",
+      "conveyor_driver:RESET",
+      "green",
+      [ "h-19.2", "v0", "h0", "v-19.2" ]
+    ],
+    [ "x_axis_driver:SLEEP", "x_axis_driver:RESET", "green", [ "h-9.6", "v-9.6" ] ],
+    [ "y_axis_driver:SLEEP", "y_axis_driver:RESET", "green", [ "h-9.6", "v0", "h0", "v-9.6" ] ],
+    [
+      "conveyor_driver:GND.2",
+      "conveyor_driver:ENABLE",
+      "black",
+      [ "h19.35", "v-28.72", "h-86.4", "v-9.6" ]
+    ],
+    [
+      "x_axis_driver:GND.2",
+      "x_axis_driver:ENABLE",
+      "black",
+      [ "h9.75", "v0.08", "h9.6", "v-19.2", "h0", "v-9.6", "h-86.4", "v19.2" ]
+    ],
+    [
+      "y_axis_driver:GND.2",
+      "y_axis_driver:ENABLE",
+      "black",
+      [ "h19.35", "v-38.32", "h-86.4", "v28.8" ]
+    ],
+    [ "conveyor_driver:2B", "y_axis_motor:A-", "green", [ "h0" ] ],
+    [ "conveyor_driver:2A", "y_axis_motor:A+", "green", [ "h0" ] ],
+    [ "conveyor_driver:1A", "y_axis_motor:B+", "green", [ "h0" ] ],
+    [ "conveyor_driver:1B", "y_axis_motor:B-", "green", [ "h0" ] ],
+    [ "x_axis_driver:2B", "conveyor_motor:A-", "green", [ "h0" ] ],
+    [ "x_axis_driver:2A", "conveyor_motor:A+", "green", [ "h0" ] ],
+    [ "x_axis_driver:1A", "conveyor_motor:B+", "green", [ "h0" ] ],
+    [ "x_axis_driver:1B", "conveyor_motor:B-", "green", [ "h0" ] ],
+    [ "y_axis_driver:2B", "x_axis_motor:A-", "green", [ "h67.35", "v57.68" ] ],
+    [ "y_axis_driver:2A", "x_axis_motor:A+", "green", [ "h57.75", "v48.08", "h9.6" ] ],
+    [ "y_axis_driver:1A", "x_axis_motor:B+", "green", [ "h48.15", "v48.08", "h9.6" ] ],
+    [ "y_axis_driver:1B", "x_axis_motor:B-", "green", [ "h38.55", "v48.08", "h134.4", "v-28.8" ] ],
+    [ "nucleo:3V3.2", "bb1:1t.a", "red", [ "h19.65", "v124.8", "h-192", "v115.2" ] ],
+    [ "bb1:1t.b", "conveyor_driver:VDD", "green", [ "h-86.4", "v201.6", "h931.2", "v-633.68" ] ],
+    [
+      "bb1:1t.c",
+      "x_axis_driver:VDD",
+      "green",
+      [ "v0", "h-67.2", "v172.8", "h796.8", "v-364.8", "h-288" ]
+    ],
+    [ "bb1:1t.d", "y_axis_driver:VDD", "green", [ "h-48", "v144", "h547.2", "v-144.08" ] ],
+    [ "nucleo:GND.5", "bb1:17t.a", "black", [ "h0" ] ],
+    [ "bb1:17t.b", "fault_led:C", "green", [ "v0", "h19.2", "v-48", "h-48" ] ],
+    [ "bb1:17t.c", "y_axis_driver:GND.1", "green", [ "v0", "h38.4", "v28.8", "h288", "v-9.6" ] ],
+    [ "bb1:17t.d", "x_axis_driver:GND.1", "green", [ "v0", "h28.8", "v48", "h537.6", "v-230.4" ] ],
+    [
+      "bb1:17t.e",
+      "conveyor_driver:GND.1",
+      "green",
+      [ "v0", "h19.2", "v67.2", "h624", "v-518.4" ]
+    ],
+    [ "nucleo:5V.2", "bb2:1b.f", "red", [ "h29.25", "v-144", "h0", "v-288" ] ],
+    [
+      "conveyor_driver:VMOT",
+      "bb2:1b.g",
+      "green",
+      [ "h48.15", "v-76.72", "h-192", "v-57.6", "h9.6" ]
+    ],
+    [
+      "bb2:1b.h",
+      "x_axis_driver:VMOT",
+      "green",
+      [ "v0", "h-38.4", "v38.4", "h192", "v288", "h0", "v38.4" ]
+    ],
+    [ "y_axis_driver:VMOT", "bb2:1b.j", "green", [ "h48.15", "v-547.12", "h-172.8" ] ],
+    [
+      "nucleo:D12",
+      "conveyor_jam:2",
+      "green",
+      [ "h-107.95", "v-86.4", "h268.8", "v76.8", "h67.2", "v38.4", "h38.4" ]
+    ]
+  ],
+  "dependencies": {}
+}
